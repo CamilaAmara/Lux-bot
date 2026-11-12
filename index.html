@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lux-Bot | League of Legends</title>
+
+  <!-- Google Fonts: Cinzel para estilo LoL -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- FONDO DE VIDEO ANIMADO -->
+  <!-- Coloca tu archivo fondo.mp4 en la carpeta raíz del proyecto (junto a index.html) -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="fondo.mp4" type="video/mp4"/>
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- PARTÍCULAS MÁGICAS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-ornament left"></div>
+      <div class="header-center">
+        <div class="lux-title-icon">
+          <img src="assets/lux-icon.png" alt="Lux" class="header-lux-icon" />
+        </div>
+        <div class="title-block">
+          <h1 class="game-title">LUX<span class="title-separator">✦</span>BOT</h1>
+          <p class="subtitle">Guardiana de la Luz · Asesora de Runeterra</p>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>En línea</span>
+        </div>
+      </div>
+      <div class="header-ornament right"></div>
+    </header>
+
+    <!-- CHAT WINDOW -->
+    <main class="chat-window" id="chat-window">
+      <!-- Los mensajes se insertan aquí dinámicamente -->
+      <div class="chat-messages" id="chat-messages">
+
+        <!-- Mensaje de bienvenida inicial (del bot) -->
+        <div class="message bot-message" id="welcome-msg">
+          <div class="avatar-container">
+            <img src="assets/lux-avatar.png" alt="Lux" class="avatar bot-avatar" />
+            <div class="avatar-glow"></div>
+          </div>
+          <div class="message-bubble bot-bubble">
+            <div class="bubble-header">
+              <span class="sender-name">Lux</span>
+              <span class="msg-time" id="welcome-time"></span>
+            </div>
+            <p>¡Hola, Invocador! ✨ Soy <strong>Lux</strong>, tu guía mágica de Runeterra. Puedo ayudarte con campeones, mecánicas, builds, lore, parches y todo lo relacionado con <strong>League of Legends</strong>. ¿Por dónde empezamos? 🌟</p>
+            <div class="bubble-shine"></div>
+          </div>
+          <div class="floating-orb"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- INPUT AREA -->
+    <footer class="chat-footer">
+      <div class="footer-inner">
+        <div class="input-wrapper">
+          <div class="input-decoration left-deco"></div>
+          <textarea
+            id="user-input"
+            placeholder="Pregúntame sobre League of Legends..."
+            rows="1"
+            maxlength="1000"
+          ></textarea>
+          <div class="input-decoration right-deco"></div>
+        </div>
+        <button class="send-btn" id="send-btn" aria-label="Enviar mensaje">
+          <span class="send-icon">⚡</span>
+          <span class="send-text">INVOCAR</span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+      <p class="footer-note">Lux-Bot usa IA para responder solo sobre League of Legends</p>
+    </footer>
+
+  </div>
+
+  <!-- TYPING INDICATOR TEMPLATE (oculto, se clona al usarlo) -->
+  <template id="typing-template">
+    <div class="message bot-message typing-indicator-wrapper" id="typing-msg">
+      <div class="avatar-container">
+        <img src="assets/lux-avatar.png" alt="Lux" class="avatar bot-avatar" />
+        <div class="avatar-glow"></div>
+      </div>
+      <div class="message-bubble bot-bubble typing-bubble">
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="typing-status">✨ Consultando los registros de Runeterra...</div>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/knowledge-base.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>
